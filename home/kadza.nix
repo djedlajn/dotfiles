@@ -46,6 +46,7 @@
 
     # Security & SSH
     ../modules/bitwarden.nix
+    ../modules/secretspec.nix
     ../modules/sops.nix
     ../modules/ssh.nix
   ];
