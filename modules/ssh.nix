@@ -33,6 +33,7 @@
         IgnoreUnknown = "UseKeychain";
         UseKeychain = true;
       };
+
       # OpenSSH on cc-remote's tailnet-only port, which accepts the hybrid
       # post-quantum key alone. Plain ssh agent@cc-remote stays Tailscale SSH.
       "cc-remote-pq" = {
@@ -47,6 +48,31 @@
         PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
       };
 
+      # The same port on the LinkJar host; the tailnet policy in dev-remote
+      # grants tcp:2222 on tag:linkjar.
+      "linkjar-pq" = {
+        HostName = "linkjar";
+        Port = 2222;
+        User = "operator";
+        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
+        IdentitiesOnly = true;
+        IdentityAgent = "none";
+        HostKeyAlgorithms = "ssh-mldsa44-ed25519";
+        KexAlgorithms = "mlkem768x25519-sha256";
+        PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
+      };
+
+      # Bitbucket Cloud moved SSH to ssh.bitbucket.org; the old host refuses
+      # connections. Both names publish the same host keys
+      # (https://bitbucket.org/site/ssh), so the existing known_hosts entry
+      # verifies both.
+      "bitbucket.org" = {
+        HostName = "ssh.bitbucket.org";
+        HostKeyAlias = "bitbucket.org";
+      };
+      "ssh.bitbucket.org" = {
+        HostKeyAlias = "bitbucket.org";
+      };
     };
   };
 }
