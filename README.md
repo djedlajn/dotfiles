@@ -85,7 +85,6 @@ sops-nix decrypts them to a RAM disk and links them into place:
 |---|---|
 | `~/.npmrc`, `~/.config/rclone/rclone.conf` | Rendered from `sops.templates` |
 | `~/.ssh/id_ed25519`, `~/.config/xsolis/*` tokens | Single secrets at a fixed `path` |
-| Context7 key | `~/.config/sops-nix/secrets/context7_api_key`, read by `opencode.json` via `{file:…}` |
 
 Managed files are read-only symlinks. Tools that rewrite their own config
 (opencode, OAuth rclone remotes) stay app-owned.

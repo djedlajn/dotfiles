@@ -24,8 +24,8 @@
 
     # Files at a `path` become symlinks into the sops-nix RAM disk. An existing
     # regular file at that path is deleted without a backup, and the target is
-    # read-only, so tools that rewrite their own config (opencode, rclone
-    # OAuth remotes) must not be managed here.
+    # read-only, so tools that rewrite their own config (rclone OAuth
+    # remotes, for example) must not be managed here.
     secrets = {
       ssh_id_ed25519 = {
         path = "${config.home.homeDirectory}/.ssh/id_ed25519";
@@ -38,10 +38,6 @@
       rclone_r2_secret_access_key = { };
       # Contains the Cloudflare account ID; kept out of this public repo.
       rclone_r2_endpoint = { };
-
-      # opencode rewrites opencode.json itself, so the file stays app-owned and
-      # references this secret as `{file:~/.config/sops-nix/secrets/context7_api_key}`.
-      context7_api_key = { };
 
       # Read by the xsolis-* Claude skills through the token paths named in the
       # app-owned ~/.config/xsolis/config.json.
